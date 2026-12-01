@@ -568,6 +568,11 @@
           Total: <span id="selected-total">&#8377;0</span>
         </div>
         <div class="right">
+          <select id="batch-speed" style="padding:6px 10px;font-size:12px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:6px;color:#fff;cursor:pointer;outline:none;">
+            <option value="normal">Normal Speed</option>
+            <option value="optimum">Instant (Optimum)</option>
+          </select>
+          <button class="btn btn-sm" onclick="downloadBatchCSV()" style="background:rgba(255,255,255,0.2);color:#fff;">&#11015; Download Batch CSV</button>
           <button class="btn btn-sm" onclick="clearSelection()">Clear</button>
           <button class="btn btn-sm btn-refund" onclick="openRefundModal()">Refund Selected</button>
         </div>
@@ -947,6 +952,29 @@
       document.getElementById('selected-count').textContent = selectedIds.size;
       const total = allPayments.filter(p => selectedIds.has(p.id)).reduce((s, p) => s + p.amount / 100, 0);
       document.getElementById('selected-total').textContent = '₹' + total.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    // ─── DOWNLOAD BATCH CSV ───
+    function downloadBatchCSV() {
+      const selected = allPayments.filter(p => selectedIds.has(p.id));
+      if (selected.length === 0) return;
+
+      const speed = document.getElementById('batch-speed').value;
+      const rows = [['Payment Id', 'amount', 'speed']];
+      selected.forEach(p => rows.push([p.id, p.amount, speed]));
+
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const date = new Date().toISOString().slice(0, 10);
+      a.download = `batch_refund_${date}_${selected.length}items.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast(`Downloaded batch refund CSV with ${selected.length} payment(s)`, 'success');
     }
 
     // ─── SINGLE REFUND ───
