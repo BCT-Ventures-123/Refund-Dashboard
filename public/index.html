@@ -960,7 +960,7 @@
       if (selected.length === 0) return;
 
       const speed = document.getElementById('batch-speed').value;
-      const rows = [['Payment Id', 'amount', 'speed']];
+      const rows = [['Payment Id', 'Amount', 'Speed']];
       selected.forEach(p => rows.push([p.id, p.amount, speed]));
 
       const csv = rows.map(r => r.join(',')).join('\n');
