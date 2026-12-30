@@ -58,6 +58,38 @@
       --radius-lg: var(--r);
     }
 
+    [data-theme="light"] {
+      --void: #f4f5f7;
+      --slate: #ffffff;
+      --shelf: #f0f1f3;
+      --wire: #d8dae0;
+      --wire-light: #c5c8cf;
+      --ash: #1a1a2e;
+      --fog: #5c5f73;
+      --dim: #8b8ea0;
+      --signal: #3d7cf5;
+      --signal-hover: #2d6ae0;
+      --signal-soft: rgba(61, 124, 245, 0.07);
+      --signal-glow: rgba(61, 124, 245, 0.10);
+      --alert: #dc3545;
+      --alert-bg: rgba(220, 53, 69, 0.07);
+      --clear: #1a9d5a;
+      --clear-bg: rgba(26, 157, 90, 0.07);
+      --flag: #d4870e;
+      --flag-bg: rgba(212, 135, 14, 0.07);
+      --purple: #7c5eb8;
+      --purple-bg: rgba(124, 94, 184, 0.07);
+    }
+    [data-theme="light"] .google-btn {
+      background: #fff;
+      border: 1px solid var(--wire);
+    }
+    [data-theme="light"] .google-btn:hover { background: #f7f7f8; }
+    [data-theme="light"] .login-page { background: var(--void); }
+    [data-theme="light"] select option { background: #fff; }
+    [data-theme="light"] .modal-content { box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    [data-theme="light"] .selection-bar select { background: rgba(0,0,0,0.12); border-color: rgba(0,0,0,0.2); color: #fff; }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
@@ -907,9 +939,12 @@
   <!-- ═══ LOGIN PAGE ═══ -->
   <div class="login-page" id="login-page">
     <div class="login-card">
-      <div class="login-brand">
-        <h1>Refund Dashboard</h1>
-        <p>Sign in to continue</p>
+      <div class="login-brand" style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <h1>Refund Dashboard</h1>
+          <p>Sign in to continue</p>
+        </div>
+        <button class="header-btn" onclick="toggleTheme()" title="Toggle theme" id="login-theme-btn" style="flex-shrink:0">&#9790;</button>
       </div>
 
       <div id="login-error" class="login-error"></div>
@@ -958,6 +993,7 @@
             <span class="header-user-role" id="header-role">Role</span>
           </div>
         </div>
+        <button class="header-btn" id="btn-theme" onclick="toggleTheme()" title="Toggle theme">&#9790;</button>
         <button class="header-btn" id="btn-settings" onclick="openSettings()" title="Settings" style="display:none">&#9881;</button>
         <button class="header-btn" onclick="logout()" title="Sign out">&#10140;</button>
       </div>
@@ -1217,6 +1253,25 @@
       } catch {}
       showLogin();
     }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      const icon = next === 'dark' ? '&#9790;' : '&#9788;';
+      document.querySelectorAll('#btn-theme, #login-theme-btn').forEach(b => b.innerHTML = icon);
+    }
+
+    (function initTheme() {
+      const saved = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      window.addEventListener('DOMContentLoaded', () => {
+        const icon = saved === 'dark' ? '&#9790;' : '&#9788;';
+        document.querySelectorAll('#btn-theme, #login-theme-btn').forEach(b => b.innerHTML = icon);
+      });
+    })();
 
     function showLogin() {
       document.getElementById('login-page').style.display = 'flex';
