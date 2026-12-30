@@ -1222,9 +1222,10 @@
       document.getElementById('login-page').style.display = 'flex';
       document.getElementById('app').style.display = 'none';
       // Check if google login is configured
-      fetch('/auth/google').then(r => {
-        if (r.url.includes('accounts.google.com') || r.redirected) {
-          // Google is configured - but we just triggered a redirect, need to handle
+      fetch('/auth/google/check').then(r => r.json()).then(data => {
+        if (!data.configured) {
+          document.getElementById('google-login-section').style.display = 'none';
+          document.getElementById('google-not-configured').style.display = 'block';
         }
       }).catch(() => {
         document.getElementById('google-login-section').style.display = 'none';

@@ -84,6 +84,10 @@ app.post('/auth/admin-login', (req, res) => {
   }
 });
 
+app.get('/auth/google/check', (req, res) => {
+  res.json({ configured: !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) });
+});
+
 app.get('/auth/google',
   passport.authenticate('google', { scope: ['profile', 'email'] })
 );
