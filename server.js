@@ -250,18 +250,22 @@ app.patch('/api/tickets/:id', requireAdmin, (req, res) => {
 // --- Admin settings ---
 
 app.put('/api/admin/credentials', requireAdmin, (req, res) => {
-  const { username, password } = req.body;
-  if (!username?.trim() || !password?.trim()) {
-    return res.status(400).json({ error: 'Username and password required' });
+  const { username, password, notifyEmail } = req.body;
+  if (!username?.trim()) {
+    return res.status(400).json({ error: 'Username is required' });
   }
-  writeJSON(ADMIN_FILE, { username: username.trim(), password: password.trim() });
+  const admin = readJSON(ADMIN_FILE, {});
+  admin.username = username.trim();
+  if (password?.trim()) admin.password = password.trim();
+  if (notifyEmail !== undefined) admin.notifyEmail = notifyEmail.trim();
+  writeJSON(ADMIN_FILE, admin);
   req.session.user.name = username.trim();
   res.json({ success: true });
 });
 
 app.get('/api/admin/credentials', requireAdmin, (req, res) => {
   const admin = readJSON(ADMIN_FILE, {});
-  res.json({ username: admin.username });
+  res.json({ username: admin.username, notifyEmail: admin.notifyEmail || '' });
 });
 
 // --- Email notifications ---
@@ -275,11 +279,14 @@ if (process.env.SMTP_USER && process.env.SMTP_PASS) {
 }
 
 async function sendTicketEmail(ticket) {
-  if (!transporter || !process.env.ADMIN_EMAIL) return;
+  if (!transporter) return;
+  const admin = readJSON(ADMIN_FILE, {});
+  const toEmail = admin.notifyEmail || process.env.ADMIN_EMAIL;
+  if (!toEmail) return;
   try {
     await transporter.sendMail({
       from: `"Refund Dashboard" <${process.env.SMTP_USER}>`,
-      to: process.env.ADMIN_EMAIL,
+      to: toEmail,
       subject: `Refund Request #${ticket.id.slice(0, 8)} — ${ticket.paymentIds.length} payment(s)`,
       html: `
         <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:24px;">
