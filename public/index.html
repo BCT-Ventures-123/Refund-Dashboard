@@ -3,43 +3,215 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Razorpay Refund Dashboard</title>
+  <title>Refund Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #0f1117;
-      --surface: #1a1d27;
-      --surface-2: #242836;
-      --border: #2e3347;
-      --text: #e4e6f0;
-      --text-muted: #8b8fa3;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --success: #22c55e;
-      --success-bg: rgba(34, 197, 94, 0.12);
-      --warning: #f59e0b;
-      --warning-bg: rgba(245, 158, 11, 0.12);
-      --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.12);
-      --info: #8b5cf6;
-      --info-bg: rgba(139, 92, 246, 0.12);
+      --bg: #0a0c10;
+      --surface: #12151c;
+      --surface-2: #1a1e28;
+      --surface-3: #222838;
+      --border: #262d3d;
+      --border-light: #323a4e;
+      --text: #e8eaf0;
+      --text-muted: #7a8194;
+      --text-dim: #505768;
+      --accent: #4f8ff7;
+      --accent-hover: #3a7de6;
+      --accent-glow: rgba(79, 143, 247, 0.15);
+      --accent-soft: rgba(79, 143, 247, 0.08);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.1);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.1);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.1);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.1);
       --radius: 10px;
-      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+      --radius-lg: 14px;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ─── HEADER ─── */
+    /* ═══ LOGIN PAGE ═══ */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-page::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(79,143,247,0.08) 0%, transparent 70%);
+      top: -200px; right: -100px;
+    }
+    .login-page::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%);
+      bottom: -150px; left: -100px;
+    }
+
+    .login-card {
+      width: 420px;
+      max-width: 92vw;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .login-brand .logo-mark {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--accent), #7c5bf5);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .login-brand h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .login-brand p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 28px 0;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .login-divider::before, .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 12px;
+      background: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: box-shadow 0.2s;
+    }
+    .google-btn:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .google-btn svg { width: 18px; height: 18px; }
+
+    .login-form { display: flex; flex-direction: column; gap: 16px; }
+    .login-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .login-field input {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .login-field input:focus { border-color: var(--accent); }
+
+    .login-submit {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+    .login-submit:hover { background: var(--accent-hover); }
+    .login-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .login-error {
+      padding: 10px 14px;
+      background: var(--red-bg);
+      border: 1px solid rgba(248,113,113,0.2);
+      border-radius: 8px;
+      color: var(--red);
+      font-size: 13px;
+      display: none;
+    }
+
+    .login-toggle {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .login-toggle a {
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .login-toggle a:hover { text-decoration: underline; }
+
+    /* ═══ DASHBOARD SHELL ═══ */
+    .app { display: none; }
+
     .header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 16px 32px;
+      padding: 0 32px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -47,106 +219,167 @@
       top: 0;
       z-index: 100;
     }
-    .header h1 {
-      font-size: 20px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .header h1 .logo {
-      width: 28px;
-      height: 28px;
-      background: var(--primary);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-    }
-    .header-right {
+    .header-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .connection-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      animation: pulse 2s infinite;
+    .header-left .logo-mark {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent), #7c5bf5);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+    .header-left h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
     }
 
-    /* ─── TABS ─── */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      overflow: hidden;
+    }
+    .header-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .header-user-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .header-user-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .header-user-role {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .role-admin { color: var(--amber); }
+    .role-executive { color: var(--accent); }
+
+    .header-btn {
+      width: 36px; height: 36px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.15s;
+    }
+    .header-btn:hover { background: var(--surface-3); color: var(--text); border-color: var(--border-light); }
+
+    /* ═══ TABS ═══ */
     .tabs {
       display: flex;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 0 32px;
+      gap: 4px;
     }
     .tab {
-      padding: 12px 20px;
+      padding: 14px 18px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-muted);
       border-bottom: 2px solid transparent;
-      transition: all 0.2s;
+      transition: all 0.15s;
+      position: relative;
     }
     .tab:hover { color: var(--text); }
-    .tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
     }
 
-    /* ─── MAIN ─── */
+    /* ═══ MAIN ═══ */
     .main { padding: 24px 32px; max-width: 1440px; margin: 0 auto; }
 
-    /* ─── STATS ─── */
+    /* ═══ STATS ═══ */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 24px;
     }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
     }
     .stat-label {
       font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: 500;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .stat-value {
-      font-size: 28px;
-      font-weight: 700;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      font-variant-numeric: tabular-nums;
     }
     .stat-sub {
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 11px;
+      color: var(--text-dim);
       margin-top: 4px;
     }
 
-    /* ─── TOOLBAR ─── */
+    /* ═══ TOOLBAR ═══ */
     .toolbar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 16px;
       flex-wrap: wrap;
     }
     .search-box {
       flex: 1;
-      min-width: 260px;
+      min-width: 240px;
       position: relative;
     }
     .search-box input {
@@ -156,60 +389,67 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
+      font-family: inherit;
       outline: none;
       transition: border-color 0.2s;
     }
-    .search-box input:focus { border-color: var(--primary); }
-    .search-box .search-icon {
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box .icon {
       position: absolute;
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-muted);
+      color: var(--text-dim);
       font-size: 14px;
     }
 
-    select, .filter-btn {
+    select, .filter-input {
       padding: 10px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
+      font-family: inherit;
       cursor: pointer;
       outline: none;
     }
-    select:focus { border-color: var(--primary); }
+    select:focus { border-color: var(--accent); }
+    select option { background: var(--surface-2); }
 
     .btn {
-      padding: 10px 20px;
+      padding: 10px 18px;
       border: none;
       border-radius: var(--radius);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.15s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #dc2626; }
-    .btn-outline {
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-accent:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #ef5555; }
+    .btn-green { background: var(--green); color: #0a0c10; }
+    .btn-green:hover { background: #2ec48e; }
+    .btn-ghost {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
     }
-    .btn-outline:hover { border-color: var(--text-muted); }
-    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-ghost:hover { border-color: var(--border-light); background: var(--surface-2); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
 
-    /* ─── SELECTION BAR ─── */
+    /* ═══ SELECTION BAR ═══ */
     .selection-bar {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--accent), #6366f1);
       color: #fff;
       padding: 12px 20px;
       border-radius: var(--radius);
@@ -228,6 +468,7 @@
       align-items: center;
       gap: 12px;
       font-weight: 600;
+      font-size: 13px;
     }
     .selection-bar .right {
       display: flex;
@@ -235,194 +476,316 @@
       gap: 8px;
     }
     .selection-bar .btn {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.18);
       color: #fff;
+      border: 1px solid rgba(255,255,255,0.15);
     }
-    .selection-bar .btn:hover { background: rgba(255,255,255,0.3); }
-    .selection-bar .btn-refund {
+    .selection-bar .btn:hover { background: rgba(255,255,255,0.28); }
+    .selection-bar .btn-refund-action {
       background: #fff;
-      color: var(--danger);
+      color: var(--red);
       font-weight: 700;
+      border: none;
+    }
+    .selection-bar .btn-ticket-action {
+      background: #fff;
+      color: var(--accent);
+      font-weight: 700;
+      border: none;
     }
 
-    /* ─── TABLE ─── */
+    /* ═══ TABLE ═══ */
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       overflow: hidden;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    table { width: 100%; border-collapse: collapse; }
     thead th {
       padding: 12px 16px;
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
       color: var(--text-muted);
       text-align: left;
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
-      font-weight: 600;
       white-space: nowrap;
+      text-transform: uppercase;
     }
     tbody td {
-      padding: 14px 16px;
+      padding: 13px 16px;
       font-size: 13px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
-    tbody tr { transition: background 0.15s; }
+    tbody tr { transition: background 0.1s; }
     tbody tr:hover { background: var(--surface-2); }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr.selected { background: rgba(59, 130, 246, 0.08); }
+    tbody tr.selected { background: var(--accent-soft); }
 
     .checkbox {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
+      width: 16px; height: 16px;
+      accent-color: var(--accent);
       cursor: pointer;
     }
 
-    /* ─── BADGES ─── */
+    /* ═══ BADGES ═══ */
     .badge {
       display: inline-block;
       padding: 3px 10px;
-      border-radius: 20px;
+      border-radius: 6px;
       font-size: 11px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
     }
-    .badge-captured { background: var(--success-bg); color: var(--success); }
-    .badge-refunded { background: var(--info-bg); color: var(--info); }
-    .badge-partial { background: var(--warning-bg); color: var(--warning); }
-    .badge-failed { background: var(--danger-bg); color: var(--danger); }
-    .badge-authorized { background: rgba(59, 130, 246, 0.12); color: var(--primary); }
-    .badge-cod { background: var(--warning-bg); color: var(--warning); }
-    .badge-prepaid { background: var(--success-bg); color: var(--success); }
+    .badge-captured { background: var(--green-bg); color: var(--green); }
+    .badge-refunded { background: var(--purple-bg); color: var(--purple); }
+    .badge-partial { background: var(--amber-bg); color: var(--amber); }
+    .badge-failed { background: var(--red-bg); color: var(--red); }
+    .badge-authorized { background: var(--accent-glow); color: var(--accent); }
+    .badge-cod { background: var(--amber-bg); color: var(--amber); }
+    .badge-prepaid { background: var(--green-bg); color: var(--green); }
+    .badge-pending { background: var(--amber-bg); color: var(--amber); }
+    .badge-approved { background: var(--green-bg); color: var(--green); }
+    .badge-rejected { background: var(--red-bg); color: var(--red); }
 
     .amount { font-weight: 700; font-variant-numeric: tabular-nums; }
-    .phone { font-family: 'SF Mono', Monaco, monospace; font-size: 12px; color: var(--text-muted); }
-    .payment-id { font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: var(--text-muted); }
-    .customer-name { font-weight: 600; }
+    .mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px; color: var(--text-muted); }
+    .customer-name { font-weight: 600; font-size: 13px; }
     .date-cell { white-space: nowrap; color: var(--text-muted); font-size: 12px; }
 
-    /* ─── PAGINATION ─── */
+    /* ═══ PAGINATION ═══ */
     .pagination {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 0;
+      padding: 14px 0;
     }
     .pagination .info { font-size: 13px; color: var(--text-muted); }
-    .page-btns { display: flex; gap: 6px; }
 
-    /* ─── MODAL ─── */
+    /* ═══ MODAL ═══ */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.7);
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 999;
-      animation: fadeIn 0.2s;
+      animation: fadeIn 0.15s;
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      width: 560px;
-      max-width: 95vw;
-      max-height: 90vh;
+      border-radius: 18px;
+      width: 540px;
+      max-width: 94vw;
+      max-height: 88vh;
       overflow-y: auto;
-      box-shadow: var(--shadow);
-      animation: scaleIn 0.2s ease;
+      animation: modalIn 0.2s ease;
     }
-    @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes modalIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .modal-header {
-      padding: 20px 24px;
+      padding: 22px 28px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .modal-header h2 { font-size: 18px; font-weight: 700; }
+    .modal-header h2 { font-size: 17px; font-weight: 700; }
     .modal-close {
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 20px;
+      font-size: 22px;
       cursor: pointer;
       padding: 4px;
+      line-height: 1;
     }
-    .modal-body { padding: 24px; }
+    .modal-close:hover { color: var(--text); }
+    .modal-body { padding: 24px 28px; }
     .modal-footer {
-      padding: 16px 24px;
+      padding: 16px 28px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
       gap: 10px;
     }
 
-    .refund-preview-item {
+    .preview-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 12px 14px;
       background: var(--surface-2);
       border-radius: 8px;
       margin-bottom: 8px;
     }
-    .refund-preview-item .left { display: flex; flex-direction: column; gap: 2px; }
-    .refund-preview-item .name { font-weight: 600; font-size: 14px; }
-    .refund-preview-item .id { font-size: 11px; color: var(--text-muted); font-family: monospace; }
-    .refund-preview-item .amt { font-size: 18px; font-weight: 700; color: var(--danger); }
+    .preview-item .name { font-weight: 600; font-size: 13px; }
+    .preview-item .id { font-size: 11px; color: var(--text-muted); font-family: monospace; margin-top: 2px; }
+    .preview-item .amt { font-size: 17px; font-weight: 700; color: var(--red); }
 
     .refund-total {
       margin-top: 16px;
-      padding: 16px;
-      background: var(--danger-bg);
-      border: 1px solid rgba(239, 68, 68, 0.2);
+      padding: 14px 16px;
+      background: var(--red-bg);
+      border: 1px solid rgba(248,113,113,0.15);
       border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .refund-total .label { font-weight: 600; color: var(--danger); }
-    .refund-total .total { font-size: 24px; font-weight: 800; color: var(--danger); }
+    .refund-total .label { font-weight: 600; color: var(--red); font-size: 13px; }
+    .refund-total .total { font-size: 22px; font-weight: 800; color: var(--red); }
 
-    .warning-text {
-      margin-top: 16px;
-      padding: 12px 16px;
-      background: var(--warning-bg);
-      border: 1px solid rgba(245, 158, 11, 0.2);
+    .warning-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--amber-bg);
+      border: 1px solid rgba(251,191,36,0.15);
       border-radius: 8px;
-      font-size: 13px;
-      color: var(--warning);
-      line-height: 1.5;
+      font-size: 12px;
+      color: var(--amber);
+      line-height: 1.6;
     }
 
-    /* ─── REFUND RESULT ─── */
     .result-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       background: var(--surface-2);
       border-radius: 8px;
       margin-bottom: 8px;
     }
-    .result-icon { font-size: 20px; }
+    .result-icon { font-size: 18px; }
     .result-info { flex: 1; }
-    .result-info .name { font-weight: 600; font-size: 14px; }
-    .result-info .detail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .result-info .name { font-weight: 600; font-size: 13px; }
+    .result-info .detail { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
 
-    /* ─── LOADING ─── */
+    /* ═══ TICKET FORM ═══ */
+    .ticket-reason {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      resize: vertical;
+      margin-top: 14px;
+    }
+    .ticket-reason:focus { border-color: var(--accent); }
+    .ticket-reason::placeholder { color: var(--text-dim); }
+
+    /* ═══ TICKETS TAB ═══ */
+    .ticket-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s;
+    }
+    .ticket-card:hover { border-color: var(--border-light); }
+    .ticket-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .ticket-id {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--text-dim);
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .ticket-reason-text {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .ticket-payments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .ticket-payments .chip {
+      padding: 4px 10px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--text-muted);
+    }
+    .ticket-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .ticket-note {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+    .ticket-note:focus { border-color: var(--accent); }
+
+    /* ═══ SETTINGS MODAL ═══ */
+    .settings-field { margin-bottom: 18px; }
+    .settings-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .settings-field input {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .settings-field input:focus { border-color: var(--accent); }
+    .settings-success {
+      padding: 10px 14px;
+      background: var(--green-bg);
+      border: 1px solid rgba(52,211,153,0.15);
+      border-radius: 8px;
+      color: var(--green);
+      font-size: 13px;
+      display: none;
+    }
+
+    /* ═══ LOADING / EMPTY ═══ */
     .loading {
       display: flex;
       align-items: center;
@@ -430,64 +793,54 @@
       padding: 60px;
       color: var(--text-muted);
       gap: 10px;
+      font-size: 13px;
     }
     .spinner {
-      width: 20px;
-      height: 20px;
+      width: 18px; height: 18px;
       border: 2px solid var(--border);
-      border-top-color: var(--primary);
+      border-top-color: var(--accent);
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      animation: spin 0.7s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ─── EMPTY STATE ─── */
     .empty-state {
       text-align: center;
       padding: 60px 20px;
       color: var(--text-muted);
     }
-    .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
-    .empty-state h3 { font-size: 18px; color: var(--text); margin-bottom: 8px; }
+    .empty-state .icon { font-size: 40px; margin-bottom: 14px; opacity: 0.5; }
+    .empty-state h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; font-weight: 600; }
+    .empty-state p { font-size: 13px; }
 
-    /* ─── TOAST ─── */
+    /* ═══ TOAST ═══ */
     .toast-container {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      z-index: 1000;
+      z-index: 1100;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
     .toast {
-      padding: 14px 20px;
+      padding: 12px 18px;
       border-radius: var(--radius);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
-      box-shadow: var(--shadow);
-      animation: slideIn 0.3s ease;
+      animation: toastIn 0.25s ease;
       display: flex;
       align-items: center;
       gap: 8px;
+      max-width: 400px;
     }
     .toast-success { background: #16a34a; color: #fff; }
-    .toast-error { background: var(--danger); color: #fff; }
-    .toast-info { background: var(--primary); color: #fff; }
-    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .toast-error { background: var(--red); color: #fff; }
+    .toast-info { background: var(--accent); color: #fff; }
+    @keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
-    /* ─── REFUND HISTORY TAB ─── */
-    .refund-history-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .refund-history-header h2 { font-size: 20px; font-weight: 700; }
-
-    /* ─── RESPONSIVE ─── */
+    /* ═══ RESPONSIVE ═══ */
     @media (max-width: 768px) {
-      .header { padding: 12px 16px; }
+      .header { padding: 0 16px; }
       .main { padding: 16px; }
       .tabs { padding: 0 16px; overflow-x: auto; }
       .stats-row { grid-template-columns: repeat(2, 1fr); }
@@ -495,178 +848,288 @@
       .search-box { min-width: auto; }
       .table-wrap { overflow-x: auto; }
       table { min-width: 900px; }
+      .login-card { padding: 32px 24px; }
+      .selection-bar { flex-direction: column; gap: 10px; }
+      .selection-bar .right { flex-wrap: wrap; }
     }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <h1>
-      <span class="logo">R</span>
-      Razorpay Refund Dashboard
-    </h1>
-    <div class="header-right">
-      <div class="connection-dot"></div>
-      <span style="font-size:13px;color:var(--text-muted)">Live</span>
+  <!-- ═══ LOGIN PAGE ═══ -->
+  <div class="login-page" id="login-page">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="logo-mark">R</div>
+        <h1>Refund Dashboard</h1>
+        <p>Sign in to manage refunds</p>
+      </div>
+
+      <div id="login-error" class="login-error"></div>
+
+      <!-- Google Login (for executives) -->
+      <div id="google-login-section">
+        <button class="google-btn" onclick="loginWithGoogle()">
+          <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Sign in with Google
+        </button>
+        <div class="login-divider">or</div>
+      </div>
+
+      <!-- Admin Login -->
+      <form class="login-form" onsubmit="adminLogin(event)">
+        <div class="login-field">
+          <label>Username</label>
+          <input type="text" id="login-user" autocomplete="username" required>
+        </div>
+        <div class="login-field">
+          <label>Password</label>
+          <input type="password" id="login-pass" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="login-submit" id="login-btn">Sign in as Admin</button>
+      </form>
+
+      <div class="login-toggle" id="google-not-configured" style="display:none">
+        <p>Google login is not configured. Contact your admin.</p>
+      </div>
     </div>
   </div>
 
-  <div class="tabs">
-    <div class="tab active" data-tab="payments" onclick="switchTab('payments')">Payments</div>
-    <div class="tab" data-tab="history" onclick="switchTab('history')">Refund History</div>
-  </div>
+  <!-- ═══ DASHBOARD ═══ -->
+  <div class="app" id="app">
 
-  <div class="main">
-    <!-- PAYMENTS TAB -->
-    <div id="tab-payments">
-      <div class="stats-row" id="stats-row">
-        <div class="stat-card"><div class="stat-label">Total Payments</div><div class="stat-value" id="stat-total">--</div></div>
-        <div class="stat-card"><div class="stat-label">Captured (Refundable)</div><div class="stat-value" id="stat-captured" style="color:var(--success)">--</div></div>
-        <div class="stat-card"><div class="stat-label">Already Refunded</div><div class="stat-value" id="stat-refunded" style="color:var(--info)">--</div></div>
-        <div class="stat-card"><div class="stat-label">Total Amount</div><div class="stat-value" id="stat-amount">--</div></div>
+    <div class="header">
+      <div class="header-left">
+        <div class="logo-mark">R</div>
+        <h1>Refund Dashboard</h1>
       </div>
-
-      <div class="toolbar">
-        <div class="search-box">
-          <span class="search-icon">&#128269;</span>
-          <input type="text" id="search-input" placeholder="Search by name, phone, email, order ID, payment ID...">
+      <div class="header-right">
+        <div class="header-user">
+          <div class="header-avatar" id="header-avatar">?</div>
+          <div class="header-user-info">
+            <span class="header-user-name" id="header-name">User</span>
+            <span class="header-user-role" id="header-role">Role</span>
+          </div>
         </div>
-        <select id="filter-store">
-          <option value="">All Stores</option>
-        </select>
-        <select id="filter-status">
-          <option value="">All Statuses</option>
-          <option value="captured">Captured</option>
-          <option value="refunded">Refunded</option>
-          <option value="authorized">Authorized</option>
-          <option value="failed">Failed</option>
-        </select>
-        <select id="filter-method">
-          <option value="">All Methods</option>
-          <option value="upi">UPI</option>
-          <option value="card">Card</option>
-          <option value="netbanking">Netbanking</option>
-          <option value="wallet">Wallet</option>
-          <option value="cod">COD</option>
-        </select>
-        <input type="number" id="filter-amount-min" placeholder="Min &#8377;" min="0" style="width:100px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:14px;outline:none;">
-        <input type="number" id="filter-amount-max" placeholder="Max &#8377;" min="0" style="width:100px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:14px;outline:none;">
-        <select id="filter-days">
-          <option value="7">Last 7 days</option>
-          <option value="30" selected>Last 30 days</option>
-          <option value="60">Last 60 days</option>
-          <option value="90">Last 90 days</option>
-          <option value="all">All time</option>
-        </select>
-        <button class="btn btn-primary" onclick="fetchPayments()">Refresh</button>
+        <button class="header-btn" id="btn-settings" onclick="openSettings()" title="Settings" style="display:none">&#9881;</button>
+        <button class="header-btn" onclick="logout()" title="Sign out">&#10140;</button>
       </div>
+    </div>
 
-      <div id="selection-bar" style="display:none" class="selection-bar">
-        <div class="left">
-          <span id="selected-count">0</span> payment(s) selected
-          <span style="font-weight:400;opacity:0.8">|</span>
-          Total: <span id="selected-total">&#8377;0</span>
+    <div class="tabs" id="tabs-bar">
+      <div class="tab active" data-tab="payments" onclick="switchTab('payments')">Payments</div>
+      <div class="tab" data-tab="history" onclick="switchTab('history')">Refund History</div>
+      <div class="tab" data-tab="tickets" onclick="switchTab('tickets')">Tickets <span class="badge-count" id="ticket-count" style="display:none">0</span></div>
+    </div>
+
+    <div class="main">
+      <!-- ═══ PAYMENTS TAB ═══ -->
+      <div id="tab-payments">
+        <div class="stats-row" id="stats-row">
+          <div class="stat-card"><div class="stat-label">Total Payments</div><div class="stat-value" id="stat-total">--</div></div>
+          <div class="stat-card"><div class="stat-label">Captured</div><div class="stat-value" id="stat-captured" style="color:var(--green)">--</div></div>
+          <div class="stat-card"><div class="stat-label">Refunded</div><div class="stat-value" id="stat-refunded" style="color:var(--purple)">--</div></div>
+          <div class="stat-card"><div class="stat-label">Total Amount</div><div class="stat-value" id="stat-amount">--</div></div>
         </div>
-        <div class="right">
-          <select id="batch-speed" style="padding:6px 10px;font-size:12px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:6px;color:#fff;cursor:pointer;outline:none;">
-            <option value="normal">Normal Speed</option>
-            <option value="optimum">Instant (Optimum)</option>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="icon">&#128269;</span>
+            <input type="text" id="search-input" placeholder="Search by name, phone, email, payment ID...">
+          </div>
+          <select id="filter-store"><option value="">All Stores</option></select>
+          <select id="filter-status">
+            <option value="">All Statuses</option>
+            <option value="captured">Captured</option>
+            <option value="refunded">Refunded</option>
+            <option value="authorized">Authorized</option>
+            <option value="failed">Failed</option>
           </select>
-          <button class="btn btn-sm" onclick="downloadBatchCSV()" style="background:rgba(255,255,255,0.2);color:#fff;">&#11015; Download Batch CSV</button>
-          <button class="btn btn-sm" onclick="clearSelection()">Clear</button>
-          <button class="btn btn-sm btn-refund" onclick="openRefundModal()">Refund Selected</button>
+          <select id="filter-method">
+            <option value="">All Methods</option>
+            <option value="upi">UPI</option>
+            <option value="card">Card</option>
+            <option value="netbanking">Netbanking</option>
+            <option value="wallet">Wallet</option>
+            <option value="cod">COD</option>
+          </select>
+          <input type="number" id="filter-amount-min" placeholder="Min &#8377;" min="0" class="filter-input" style="width:90px;">
+          <input type="number" id="filter-amount-max" placeholder="Max &#8377;" min="0" class="filter-input" style="width:90px;">
+          <select id="filter-days">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="60">Last 60 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="all">All time</option>
+          </select>
+          <button class="btn btn-accent" onclick="fetchPayments()">Refresh</button>
+        </div>
+
+        <div id="selection-bar" style="display:none" class="selection-bar">
+          <div class="left">
+            <span id="selected-count">0</span> selected
+            <span style="opacity:0.5">|</span>
+            Total: <span id="selected-total">&#8377;0</span>
+          </div>
+          <div class="right">
+            <!-- Admin-only actions -->
+            <select id="batch-speed" class="admin-only" style="padding:6px 10px;font-size:11px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:6px;color:#fff;cursor:pointer;outline:none;">
+              <option value="normal">Normal Speed</option>
+              <option value="optimum">Instant</option>
+            </select>
+            <button class="btn btn-sm admin-only" onclick="downloadBatchCSV()">&#11015; Batch CSV</button>
+            <button class="btn btn-sm admin-only btn-refund-action" onclick="openRefundModal()">Refund Selected</button>
+            <!-- Executive action -->
+            <button class="btn btn-sm exec-only btn-ticket-action" onclick="openTicketModal()">Raise Ticket</button>
+            <button class="btn btn-sm" onclick="clearSelection()">Clear</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" class="checkbox" id="select-all" onchange="toggleSelectAll()"></th>
+                <th>Date</th>
+                <th>Payment ID</th>
+                <th>Store</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Method</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th class="admin-only">Action</th>
+              </tr>
+            </thead>
+            <tbody id="payments-body">
+              <tr><td colspan="10"><div class="loading"><div class="spinner"></div> Loading payments...</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination" id="pagination">
+          <div class="info" id="page-info">Showing 0 payments</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm btn-ghost" id="btn-prev" onclick="prevPage()" disabled>Previous</button>
+            <button class="btn btn-sm btn-ghost" id="btn-next" onclick="nextPage()">Next</button>
+          </div>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th><input type="checkbox" class="checkbox" id="select-all" onchange="toggleSelectAll()"></th>
-              <th>Date</th>
-              <th>Payment ID</th>
-              <th>Store</th>
-              <th>Customer</th>
-              <th>Phone</th>
-              <th>Method</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="payments-body">
-            <tr><td colspan="10"><div class="loading"><div class="spinner"></div> Loading payments...</div></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="pagination" id="pagination">
-        <div class="info" id="page-info">Showing 0 payments</div>
-        <div class="page-btns">
-          <button class="btn btn-sm btn-outline" id="btn-prev" onclick="prevPage()" disabled>Previous</button>
-          <button class="btn btn-sm btn-outline" id="btn-next" onclick="nextPage()">Next</button>
+      <!-- ═══ REFUND HISTORY TAB ═══ -->
+      <div id="tab-history" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <h2 style="font-size:18px;font-weight:700;">Refund History</h2>
+          <button class="btn btn-accent" onclick="fetchRefundHistory()">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Refund ID</th>
+                <th>Payment ID</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Speed</th>
+              </tr>
+            </thead>
+            <tbody id="refunds-body">
+              <tr><td colspan="6"><div class="loading"><div class="spinner"></div> Loading...</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <div class="info" id="refund-page-info">Showing 0 refunds</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm btn-ghost" id="refund-btn-prev" onclick="prevRefundPage()" disabled>Previous</button>
+            <button class="btn btn-sm btn-ghost" id="refund-btn-next" onclick="nextRefundPage()">Next</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- REFUND HISTORY TAB -->
-    <div id="tab-history" style="display:none">
-      <div class="refund-history-header">
-        <h2>Refund History</h2>
-        <button class="btn btn-primary" onclick="fetchRefundHistory()">Refresh</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Refund ID</th>
-              <th>Payment ID</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Speed</th>
-            </tr>
-          </thead>
-          <tbody id="refunds-body">
-            <tr><td colspan="6"><div class="loading"><div class="spinner"></div> Loading refund history...</div></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="pagination" id="refund-pagination">
-        <div class="info" id="refund-page-info">Showing 0 refunds</div>
-        <div class="page-btns">
-          <button class="btn btn-sm btn-outline" id="refund-btn-prev" onclick="prevRefundPage()" disabled>Previous</button>
-          <button class="btn btn-sm btn-outline" id="refund-btn-next" onclick="nextRefundPage()">Next</button>
+      <!-- ═══ TICKETS TAB ═══ -->
+      <div id="tab-tickets" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <h2 style="font-size:18px;font-weight:700;">Refund Tickets</h2>
+          <button class="btn btn-accent" onclick="fetchTickets()">Refresh</button>
+        </div>
+        <div id="tickets-list">
+          <div class="loading"><div class="spinner"></div> Loading tickets...</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- REFUND CONFIRMATION MODAL -->
+  <!-- ═══ REFUND CONFIRM MODAL ═══ -->
   <div class="modal-overlay" id="refund-modal" style="display:none">
     <div class="modal">
       <div class="modal-header">
         <h2>Confirm Refunds</h2>
-        <button class="modal-close" onclick="closeRefundModal()">&times;</button>
+        <button class="modal-close" onclick="closeModal('refund-modal')">&times;</button>
       </div>
       <div class="modal-body" id="refund-modal-body"></div>
-      <div class="modal-footer" id="refund-modal-footer">
-        <button class="btn btn-outline" onclick="closeRefundModal()">Cancel</button>
-        <button class="btn btn-danger" id="btn-confirm-refund" onclick="processRefunds()">Confirm Refund</button>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('refund-modal')">Cancel</button>
+        <button class="btn btn-red" id="btn-confirm-refund" onclick="processRefunds()">Confirm Refund</button>
       </div>
     </div>
   </div>
 
-  <!-- REFUND RESULTS MODAL -->
+  <!-- ═══ REFUND RESULTS MODAL ═══ -->
   <div class="modal-overlay" id="result-modal" style="display:none">
     <div class="modal">
       <div class="modal-header">
         <h2>Refund Results</h2>
-        <button class="modal-close" onclick="closeResultModal()">&times;</button>
+        <button class="modal-close" onclick="closeModal('result-modal')">&times;</button>
       </div>
       <div class="modal-body" id="result-modal-body"></div>
       <div class="modal-footer">
-        <button class="btn btn-primary" onclick="closeResultModal()">Done</button>
+        <button class="btn btn-accent" onclick="closeModal('result-modal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TICKET MODAL ═══ -->
+  <div class="modal-overlay" id="ticket-modal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Raise Refund Ticket</h2>
+        <button class="modal-close" onclick="closeModal('ticket-modal')">&times;</button>
+      </div>
+      <div class="modal-body" id="ticket-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('ticket-modal')">Cancel</button>
+        <button class="btn btn-accent" id="btn-submit-ticket" onclick="submitTicket()">Submit Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SETTINGS MODAL ═══ -->
+  <div class="modal-overlay" id="settings-modal" style="display:none">
+    <div class="modal" style="width:440px;">
+      <div class="modal-header">
+        <h2>Admin Settings</h2>
+        <button class="modal-close" onclick="closeModal('settings-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="settings-success" class="settings-success">Credentials updated successfully</div>
+        <div class="settings-field">
+          <label>Username</label>
+          <input type="text" id="settings-user">
+        </div>
+        <div class="settings-field">
+          <label>New Password</label>
+          <input type="password" id="settings-pass" placeholder="Enter new password">
+        </div>
+        <div class="settings-field">
+          <label>Confirm Password</label>
+          <input type="password" id="settings-pass-confirm" placeholder="Confirm new password">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('settings-modal')">Cancel</button>
+        <button class="btn btn-accent" onclick="saveSettings()">Save Changes</button>
       </div>
     </div>
   </div>
@@ -674,17 +1137,16 @@
   <div class="toast-container" id="toast-container"></div>
 
   <script>
+    let currentUser = null;
     let allPayments = [];
     let filteredPayments = [];
     let selectedIds = new Set();
     let currentPage = 0;
     let refundPage = 0;
+    let allRefundsData = [];
+    let allTickets = [];
     const PAGE_SIZE = 50;
 
-    // ─── STORES ───
-    // A payment belongs to a store if any keyword appears in its description,
-    // email or notes (which carry the Shopify store name / domain).
-    // Edit the keywords here if a store is not being detected.
     const STORES = [
       { name: 'Dr Nourish',      keywords: ['dr nourish', 'drnourish', 'dr-nourish', 'nourish'] },
       { name: 'ZOC',             keywords: ['zoc'] },
@@ -693,6 +1155,116 @@
       { name: 'Pepzyde Plus',    keywords: ['pepzyde', 'pepzydeplus', 'pepzyde plus', 'pepzyde-plus'] },
     ];
     const UNKNOWN_STORE = 'Unknown';
+
+    // ═══ AUTH ═══
+
+    async function checkAuth() {
+      try {
+        const res = await fetch('/auth/me');
+        if (res.ok) {
+          const data = await res.json();
+          currentUser = data.user;
+          showDashboard();
+          return;
+        }
+      } catch {}
+      showLogin();
+    }
+
+    function showLogin() {
+      document.getElementById('login-page').style.display = 'flex';
+      document.getElementById('app').style.display = 'none';
+      // Check if google login is configured
+      fetch('/auth/google').then(r => {
+        if (r.url.includes('accounts.google.com') || r.redirected) {
+          // Google is configured - but we just triggered a redirect, need to handle
+        }
+      }).catch(() => {
+        document.getElementById('google-login-section').style.display = 'none';
+        document.getElementById('google-not-configured').style.display = 'block';
+      });
+    }
+
+    function showDashboard() {
+      document.getElementById('login-page').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+
+      // Set user info in header
+      document.getElementById('header-name').textContent = currentUser.name || 'User';
+      const roleEl = document.getElementById('header-role');
+      roleEl.textContent = currentUser.role;
+      roleEl.className = 'header-user-role role-' + currentUser.role;
+
+      const avatar = document.getElementById('header-avatar');
+      if (currentUser.photo) {
+        avatar.innerHTML = `<img src="${currentUser.photo}" alt="">`;
+      } else {
+        avatar.textContent = (currentUser.name || '?')[0].toUpperCase();
+      }
+
+      // Role-based visibility
+      const isAdmin = currentUser.role === 'admin';
+      document.querySelectorAll('.admin-only').forEach(el => el.style.display = isAdmin ? '' : 'none');
+      document.querySelectorAll('.exec-only').forEach(el => el.style.display = isAdmin ? 'none' : '');
+      document.getElementById('btn-settings').style.display = isAdmin ? 'flex' : 'none';
+
+      populateStoreFilter();
+      fetchPayments();
+      fetchTickets();
+
+      document.getElementById('filter-store').addEventListener('change', applyFilters);
+      document.getElementById('search-input').addEventListener('input', debounce(applyFilters, 300));
+      document.getElementById('filter-status').addEventListener('change', applyFilters);
+      document.getElementById('filter-method').addEventListener('change', applyFilters);
+      document.getElementById('filter-amount-min').addEventListener('input', debounce(applyFilters, 300));
+      document.getElementById('filter-amount-max').addEventListener('input', debounce(applyFilters, 300));
+      document.getElementById('filter-days').addEventListener('change', fetchPayments);
+    }
+
+    function loginWithGoogle() {
+      window.location.href = '/auth/google';
+    }
+
+    async function adminLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      const errEl = document.getElementById('login-error');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      errEl.style.display = 'none';
+
+      try {
+        const res = await fetch('/auth/admin-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('login-user').value,
+            password: document.getElementById('login-pass').value
+          })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          currentUser = data.user;
+          showDashboard();
+        } else {
+          errEl.textContent = data.error || 'Invalid credentials';
+          errEl.style.display = 'block';
+        }
+      } catch (err) {
+        errEl.textContent = 'Connection failed';
+        errEl.style.display = 'block';
+      }
+      btn.disabled = false;
+      btn.textContent = 'Sign in as Admin';
+    }
+
+    async function logout() {
+      await fetch('/auth/logout', { method: 'POST' });
+      currentUser = null;
+      showLogin();
+    }
+
+    // ═══ STORES ═══
 
     function getStore(p) {
       if (p._store) return p._store;
@@ -707,66 +1279,50 @@
       const sel = document.getElementById('filter-store');
       sel.innerHTML = '<option value="">All Stores</option>' +
         [...STORES.map(s => s.name), UNKNOWN_STORE]
-          .map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
+          .map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
     }
 
-    // ─── INIT ───
-    document.addEventListener('DOMContentLoaded', () => {
-      populateStoreFilter();
-      fetchPayments();
-      document.getElementById('filter-store').addEventListener('change', applyFilters);
-      document.getElementById('search-input').addEventListener('input', debounce(applyFilters, 300));
-      document.getElementById('filter-status').addEventListener('change', applyFilters);
-      document.getElementById('filter-method').addEventListener('change', applyFilters);
-      document.getElementById('filter-amount-min').addEventListener('input', debounce(applyFilters, 300));
-      document.getElementById('filter-amount-max').addEventListener('input', debounce(applyFilters, 300));
-      document.getElementById('filter-days').addEventListener('change', fetchPayments);
-    });
+    // ═══ TABS ═══
 
-    // ─── TABS ───
     function switchTab(tab) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
       document.getElementById('tab-payments').style.display = tab === 'payments' ? 'block' : 'none';
       document.getElementById('tab-history').style.display = tab === 'history' ? 'block' : 'none';
+      document.getElementById('tab-tickets').style.display = tab === 'tickets' ? 'block' : 'none';
       if (tab === 'history') fetchRefundHistory();
+      if (tab === 'tickets') fetchTickets();
     }
 
-    // ─── PAGED FETCH ───
-    // Razorpay returns at most 100 items per call, newest first. Load every page
-    // (a few in parallel) until a short page says there is nothing older.
+    // ═══ PAGED FETCH ═══
     const PAGE_LIMIT = 100;
     const PARALLEL_PAGES = 4;
-    const MAX_ITEMS = 100000; // safety stop so a runaway load can't hang the browser
-    const PAGE_RETRIES = 4;   // a long "All time" load makes ~100 calls; one dropped call shouldn't kill it
-
+    const MAX_ITEMS = 100000;
+    const PAGE_RETRIES = 4;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
 
     async function fetchPage(baseUrl, skip) {
       let lastErr;
       for (let attempt = 0; attempt <= PAGE_RETRIES; attempt++) {
-        if (attempt > 0) await sleep(1000 * 2 ** (attempt - 1)); // 1s, 2s, 4s, 8s
+        if (attempt > 0) await sleep(1000 * 2 ** (attempt - 1));
         try {
           const res = await fetch(`${baseUrl}count=${PAGE_LIMIT}&skip=${skip}`);
+          if (res.status === 401) { showLogin(); throw new Error('Session expired'); }
           let data;
           try { data = await res.json(); } catch { data = {}; }
           if (res.ok && !data.error) return data.items || [];
           lastErr = new Error(data.error || `Server returned ${res.status}`);
-          // 4xx other than rate limiting won't fix itself, so stop retrying
           if (res.status >= 400 && res.status < 500 && res.status !== 429) break;
         } catch (err) {
-          lastErr = err; // network drop ("Failed to fetch"): retry
+          lastErr = err;
         }
       }
-      throw new Error(`${lastErr.message} (while loading records ${skip + 1}-${skip + PAGE_LIMIT}, after ${PAGE_RETRIES} retries)`);
+      throw new Error(`${lastErr.message} (records ${skip + 1}-${skip + PAGE_LIMIT}, after ${PAGE_RETRIES} retries)`);
     }
 
     async function fetchAllPages(baseUrl, onProgress) {
-      const byId = new Map(); // de-duplicates rows that shift between pages while loading
-      let skip = 0;
-      let done = false;
-      let truncated = false;
-
+      const byId = new Map();
+      let skip = 0, done = false, truncated = false;
       while (!done) {
         const skips = Array.from({ length: PARALLEL_PAGES }, (_, i) => skip + i * PAGE_LIMIT);
         skip += PARALLEL_PAGES * PAGE_LIMIT;
@@ -778,12 +1334,11 @@
         if (onProgress) onProgress(byId.size);
         if (!done && byId.size >= MAX_ITEMS) { done = true; truncated = true; }
       }
-
-      const items = [...byId.values()].sort((a, b) => b.created_at - a.created_at);
-      return { items, truncated };
+      return { items: [...byId.values()].sort((a, b) => b.created_at - a.created_at), truncated };
     }
 
-    // ─── FETCH PAYMENTS ───
+    // ═══ PAYMENTS ═══
+
     async function fetchPayments() {
       const tbody = document.getElementById('payments-body');
       tbody.innerHTML = '<tr><td colspan="10"><div class="loading"><div class="spinner"></div> Loading payments...</div></td></tr>';
@@ -796,74 +1351,64 @@
       try {
         const { items, truncated } = await fetchAllPages(
           `/api/payments?${from ? 'from=' + from + '&' : ''}`,
-          n => {
-            tbody.innerHTML = `<tr><td colspan="10"><div class="loading"><div class="spinner"></div> Loading payments... ${n.toLocaleString('en-IN')} so far</div></td></tr>`;
-          }
+          n => { tbody.innerHTML = `<tr><td colspan="10"><div class="loading"><div class="spinner"></div> Loading... ${n.toLocaleString('en-IN')} payments</div></td></tr>`; }
         );
-
         allPayments = items;
         selectedIds.clear();
         currentPage = 0;
         applyFilters();
         updateStats();
-        if (truncated) {
-          toast(`Loaded the latest ${allPayments.length.toLocaleString('en-IN')} payments only. Pick a shorter date range to see older ones.`, 'error');
-        } else {
-          toast('Loaded ' + allPayments.length.toLocaleString('en-IN') + ' payments', 'info');
-        }
+        toast('Loaded ' + allPayments.length.toLocaleString('en-IN') + ' payments', 'info');
       } catch (err) {
         if (allPayments.length > 0) {
-          // Keep the list that was already on screen rather than wiping it.
           renderPayments();
-          toast('Reload failed, showing the list loaded earlier. Press Refresh to try again. ' + err.message, 'error');
+          toast('Reload failed. ' + err.message, 'error');
         } else {
-          tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state"><div class="icon">&#9888;</div><h3>Failed to load</h3><p>${escHtml(err.message)}</p><p style="margin-top:8px">Press Refresh to try again.</p></div></td></tr>`;
-          toast('Error: ' + err.message, 'error');
+          tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state"><div class="icon">&#9888;</div><h3>Failed to load</h3><p>${esc(err.message)}</p></div></td></tr>`;
         }
       }
     }
 
-    // ─── FILTERS ───
+    // ═══ FILTERS ═══
+
     function applyFilters() {
-      const query = document.getElementById('search-input').value.toLowerCase().trim();
-      const storeFilter = document.getElementById('filter-store').value;
-      const statusFilter = document.getElementById('filter-status').value;
-      const methodFilter = document.getElementById('filter-method').value;
-      const minAmountVal = document.getElementById('filter-amount-min').value;
-      const maxAmountVal = document.getElementById('filter-amount-max').value;
-      const minAmount = minAmountVal ? parseFloat(minAmountVal) : null;
-      const maxAmount = maxAmountVal ? parseFloat(maxAmountVal) : null;
+      const q = document.getElementById('search-input').value.toLowerCase().trim();
+      const store = document.getElementById('filter-store').value;
+      const status = document.getElementById('filter-status').value;
+      const method = document.getElementById('filter-method').value;
+      const minVal = document.getElementById('filter-amount-min').value;
+      const maxVal = document.getElementById('filter-amount-max').value;
+      const minAmt = minVal ? parseFloat(minVal) : null;
+      const maxAmt = maxVal ? parseFloat(maxVal) : null;
 
       filteredPayments = allPayments.filter(p => {
-        if (storeFilter && getStore(p) !== storeFilter) return false;
-        if (statusFilter && p.status !== statusFilter) return false;
-        if (methodFilter && p.method !== methodFilter) return false;
-        const amountInRupees = p.amount / 100;
-        if (minAmount !== null && amountInRupees < minAmount) return false;
-        if (maxAmount !== null && amountInRupees > maxAmount) return false;
-        if (query) {
-          const searchable = [
-            p.id, p.contact, p.email, p.description,
-            ...Object.values(p.notes || {}).map(String),
-            p.order_id, getStore(p)
-          ].filter(Boolean).join(' ').toLowerCase();
-          if (!searchable.includes(query)) return false;
+        if (store && getStore(p) !== store) return false;
+        if (status && p.status !== status) return false;
+        if (method && p.method !== method) return false;
+        const amt = p.amount / 100;
+        if (minAmt !== null && amt < minAmt) return false;
+        if (maxAmt !== null && amt > maxAmt) return false;
+        if (q) {
+          const s = [p.id, p.contact, p.email, p.description, ...Object.values(p.notes || {}).map(String), p.order_id, getStore(p)]
+            .filter(Boolean).join(' ').toLowerCase();
+          if (!s.includes(q)) return false;
         }
         return true;
       });
-
       currentPage = 0;
       renderPayments();
     }
 
-    // ─── RENDER ───
+    // ═══ RENDER PAYMENTS ═══
+
     function renderPayments() {
       const tbody = document.getElementById('payments-body');
       const start = currentPage * PAGE_SIZE;
       const pageItems = filteredPayments.slice(start, start + PAGE_SIZE);
+      const isAdmin = currentUser?.role === 'admin';
 
       if (pageItems.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state"><div class="icon">&#128230;</div><h3>No payments found</h3><p>Try adjusting your filters</p></div></td></tr>';
+        tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state"><div class="icon">&#128230;</div><h3>No payments found</h3><p>Try adjusting your filters</p></div></td></tr>`;
         updatePagination();
         return;
       }
@@ -875,24 +1420,22 @@
         const amount = (p.amount / 100).toLocaleString('en-IN');
         const name = p.notes?.customer_name || p.notes?.name || p.email || 'Unknown';
         const phone = p.contact ? p.contact.replace(/^\+91/, '') : '--';
-        const isSelected = selectedIds.has(p.id);
-        const canRefund = p.status === 'captured';
-        const statusClass = p.status === 'captured' ? 'badge-captured' :
-                           p.status === 'refunded' ? 'badge-refunded' :
-                           p.status === 'authorized' ? 'badge-authorized' : 'badge-failed';
-        const methodBadge = p.method === 'cod' ? 'badge-cod' : 'badge-prepaid';
+        const sel = selectedIds.has(p.id);
+        const canSelect = p.status === 'captured';
+        const sc = p.status === 'captured' ? 'badge-captured' : p.status === 'refunded' ? 'badge-refunded' : p.status === 'authorized' ? 'badge-authorized' : 'badge-failed';
+        const mc = p.method === 'cod' ? 'badge-cod' : 'badge-prepaid';
 
-        return `<tr class="${isSelected ? 'selected' : ''}">
-          <td><input type="checkbox" class="checkbox" ${canRefund ? '' : 'disabled'} ${isSelected ? 'checked' : ''} onchange="toggleSelect('${p.id}')"></td>
+        return `<tr class="${sel ? 'selected' : ''}">
+          <td><input type="checkbox" class="checkbox" ${canSelect ? '' : 'disabled'} ${sel ? 'checked' : ''} onchange="toggleSelect('${p.id}')"></td>
           <td class="date-cell">${dateStr}<br>${timeStr}</td>
-          <td class="payment-id">${p.id}</td>
-          <td>${escHtml(getStore(p))}</td>
-          <td class="customer-name">${escHtml(name)}</td>
-          <td class="phone">${phone}</td>
-          <td><span class="badge ${methodBadge}">${p.method || '--'}</span></td>
+          <td class="mono">${p.id}</td>
+          <td>${esc(getStore(p))}</td>
+          <td class="customer-name">${esc(name)}</td>
+          <td class="mono">${phone}</td>
+          <td><span class="badge ${mc}">${p.method || '--'}</span></td>
           <td class="amount">&#8377;${amount}</td>
-          <td><span class="badge ${statusClass}">${p.status}</span></td>
-          <td>${canRefund ? `<button class="btn btn-sm btn-outline" onclick="refundSingle('${p.id}')">Refund</button>` : '--'}</td>
+          <td><span class="badge ${sc}">${p.status}</span></td>
+          ${isAdmin ? `<td>${canSelect ? `<button class="btn btn-sm btn-ghost" onclick="refundSingle('${p.id}')">Refund</button>` : '--'}</td>` : ''}
         </tr>`;
       }).join('');
 
@@ -900,43 +1443,36 @@
       updateSelectionBar();
     }
 
-    // ─── STATS ───
     function updateStats() {
-      document.getElementById('stat-total').textContent = allPayments.length;
-      const captured = allPayments.filter(p => p.status === 'captured');
-      document.getElementById('stat-captured').textContent = captured.length;
-      document.getElementById('stat-refunded').textContent = allPayments.filter(p => p.status === 'refunded').length;
-      const totalAmt = allPayments.reduce((s, p) => s + (p.amount / 100), 0);
-      document.getElementById('stat-amount').textContent = '₹' + totalAmt.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+      document.getElementById('stat-total').textContent = allPayments.length.toLocaleString('en-IN');
+      document.getElementById('stat-captured').textContent = allPayments.filter(p => p.status === 'captured').length.toLocaleString('en-IN');
+      document.getElementById('stat-refunded').textContent = allPayments.filter(p => p.status === 'refunded').length.toLocaleString('en-IN');
+      const total = allPayments.reduce((s, p) => s + p.amount / 100, 0);
+      document.getElementById('stat-amount').textContent = '\u20B9' + total.toLocaleString('en-IN', { maximumFractionDigits: 0 });
     }
 
-    // ─── PAGINATION ───
     function updatePagination() {
       const total = filteredPayments.length;
       const start = currentPage * PAGE_SIZE;
       const end = Math.min(start + PAGE_SIZE, total);
-      document.getElementById('page-info').textContent = `Showing ${start + 1}-${end} of ${total} payments`;
+      document.getElementById('page-info').textContent = total > 0 ? `Showing ${start + 1}\u2013${end} of ${total}` : 'No payments';
       document.getElementById('btn-prev').disabled = currentPage === 0;
       document.getElementById('btn-next').disabled = end >= total;
     }
     function nextPage() { currentPage++; renderPayments(); window.scrollTo(0, 300); }
     function prevPage() { currentPage--; renderPayments(); window.scrollTo(0, 300); }
 
-    // ─── SELECTION ───
+    // ═══ SELECTION ═══
+
     function toggleSelect(id) {
-      if (selectedIds.has(id)) selectedIds.delete(id);
-      else selectedIds.add(id);
+      selectedIds.has(id) ? selectedIds.delete(id) : selectedIds.add(id);
       renderPayments();
     }
     function toggleSelectAll() {
       const checked = document.getElementById('select-all').checked;
       const start = currentPage * PAGE_SIZE;
-      const pageItems = filteredPayments.slice(start, start + PAGE_SIZE);
-      pageItems.forEach(p => {
-        if (p.status === 'captured') {
-          if (checked) selectedIds.add(p.id);
-          else selectedIds.delete(p.id);
-        }
+      filteredPayments.slice(start, start + PAGE_SIZE).forEach(p => {
+        if (p.status === 'captured') checked ? selectedIds.add(p.id) : selectedIds.delete(p.id);
       });
       renderPayments();
     }
@@ -951,33 +1487,32 @@
       bar.style.display = 'flex';
       document.getElementById('selected-count').textContent = selectedIds.size;
       const total = allPayments.filter(p => selectedIds.has(p.id)).reduce((s, p) => s + p.amount / 100, 0);
-      document.getElementById('selected-total').textContent = '₹' + total.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      document.getElementById('selected-total').textContent = '\u20B9' + total.toLocaleString('en-IN', { maximumFractionDigits: 2 });
     }
 
-    // ─── DOWNLOAD BATCH CSV ───
+    // ═══ BATCH CSV ═══
+
     function downloadBatchCSV() {
       const selected = allPayments.filter(p => selectedIds.has(p.id));
-      if (selected.length === 0) return;
-
+      if (!selected.length) return;
       const speed = document.getElementById('batch-speed').value;
       const rows = [['Payment Id', 'Amount', 'Speed']];
       selected.forEach(p => rows.push([p.id, p.amount, speed]));
-
       const csv = rows.map(r => r.join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      const date = new Date().toISOString().slice(0, 10);
-      a.download = `batch_refund_${date}_${selected.length}items.csv`;
+      a.download = `batch_refund_${new Date().toISOString().slice(0, 10)}_${selected.length}items.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      toast(`Downloaded batch refund CSV with ${selected.length} payment(s)`, 'success');
+      toast(`Downloaded CSV with ${selected.length} payment(s)`, 'success');
     }
 
-    // ─── SINGLE REFUND ───
+    // ═══ REFUND ═══
+
     function refundSingle(id) {
       selectedIds.clear();
       selectedIds.add(id);
@@ -985,68 +1520,39 @@
       openRefundModal();
     }
 
-    // ─── REFUND MODAL ───
     function openRefundModal() {
       const selected = allPayments.filter(p => selectedIds.has(p.id));
-      if (selected.length === 0) return;
-
-      const totalAmount = selected.reduce((s, p) => s + p.amount / 100, 0);
-      const body = document.getElementById('refund-modal-body');
-
-      body.innerHTML = `
-        <p style="margin-bottom:16px;color:var(--text-muted)">The following payments will be refunded in full:</p>
+      if (!selected.length) return;
+      const totalAmt = selected.reduce((s, p) => s + p.amount / 100, 0);
+      document.getElementById('refund-modal-body').innerHTML = `
+        <p style="margin-bottom:14px;color:var(--text-muted);font-size:13px;">These payments will be refunded in full:</p>
         ${selected.map(p => {
           const name = p.notes?.customer_name || p.notes?.name || p.email || 'Unknown';
-          return `<div class="refund-preview-item">
-            <div class="left">
-              <div class="name">${escHtml(name)}</div>
-              <div class="id">${p.id}</div>
-            </div>
-            <div class="amt">&#8377;${(p.amount / 100).toLocaleString('en-IN')}</div>
-          </div>`;
+          return `<div class="preview-item"><div><div class="name">${esc(name)}</div><div class="id">${p.id}</div></div><div class="amt">\u20B9${(p.amount / 100).toLocaleString('en-IN')}</div></div>`;
         }).join('')}
-        <div class="refund-total">
-          <div class="label">Total Refund Amount</div>
-          <div class="total">&#8377;${totalAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
-        </div>
-        <div class="warning-text">
-          This action is <strong>irreversible</strong>. The refund amount will be deducted from your Razorpay balance
-          and credited back to the customer's original payment method. Processing time: instant for UPI, 5-7 days for cards/netbanking.
-        </div>
-      `;
-
+        <div class="refund-total"><div class="label">Total Refund</div><div class="total">\u20B9${totalAmt.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div></div>
+        <div class="warning-box">This action is <strong>irreversible</strong>. Amount will be credited back to the original payment method.</div>`;
       document.getElementById('btn-confirm-refund').disabled = false;
       document.getElementById('btn-confirm-refund').textContent = `Confirm Refund (${selected.length})`;
       document.getElementById('refund-modal').style.display = 'flex';
     }
-    function closeRefundModal() { document.getElementById('refund-modal').style.display = 'none'; }
 
-    // ─── PROCESS REFUNDS ───
     async function processRefunds() {
       const btn = document.getElementById('btn-confirm-refund');
       btn.disabled = true;
       btn.textContent = 'Processing...';
-
       const selected = allPayments.filter(p => selectedIds.has(p.id));
-      const refunds = selected.map(p => ({ payment_id: p.id }));
-
       try {
         const res = await fetch('/api/refund/bulk', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ refunds })
+          body: JSON.stringify({ refunds: selected.map(p => ({ payment_id: p.id })) })
         });
         const data = await res.json();
-
-        closeRefundModal();
+        closeModal('refund-modal');
         showRefundResults(data.results || []);
-
-        const successCount = (data.results || []).filter(r => r.success).length;
-        if (successCount > 0) {
-          toast(`${successCount} refund(s) processed successfully`, 'success');
-          selectedIds.clear();
-          setTimeout(fetchPayments, 1500);
-        }
+        const ok = (data.results || []).filter(r => r.success).length;
+        if (ok > 0) { toast(`${ok} refund(s) processed`, 'success'); selectedIds.clear(); setTimeout(fetchPayments, 1500); }
       } catch (err) {
         toast('Refund failed: ' + err.message, 'error');
         btn.disabled = false;
@@ -1054,106 +1560,240 @@
       }
     }
 
-    // ─── REFUND RESULTS ───
     function showRefundResults(results) {
-      const body = document.getElementById('result-modal-body');
-      body.innerHTML = results.map(r => {
-        const payment = allPayments.find(p => p.id === r.payment_id);
-        const name = payment?.notes?.customer_name || payment?.notes?.name || payment?.email || 'Unknown';
-        if (r.success) {
-          return `<div class="result-item">
-            <div class="result-icon" style="color:var(--success)">&#10003;</div>
-            <div class="result-info">
-              <div class="name">${escHtml(name)}</div>
-              <div class="detail">Refund ID: ${r.refund.id} | &#8377;${(r.refund.amount / 100).toLocaleString('en-IN')}</div>
-            </div>
-          </div>`;
-        } else {
-          return `<div class="result-item">
-            <div class="result-icon" style="color:var(--danger)">&#10007;</div>
-            <div class="result-info">
-              <div class="name">${escHtml(name)}</div>
-              <div class="detail" style="color:var(--danger)">${r.error}</div>
-            </div>
-          </div>`;
-        }
+      document.getElementById('result-modal-body').innerHTML = results.map(r => {
+        const p = allPayments.find(x => x.id === r.payment_id);
+        const name = p?.notes?.customer_name || p?.notes?.name || p?.email || 'Unknown';
+        return r.success
+          ? `<div class="result-item"><div class="result-icon" style="color:var(--green)">\u2713</div><div class="result-info"><div class="name">${esc(name)}</div><div class="detail">Refund: ${r.refund.id} | \u20B9${(r.refund.amount / 100).toLocaleString('en-IN')}</div></div></div>`
+          : `<div class="result-item"><div class="result-icon" style="color:var(--red)">\u2717</div><div class="result-info"><div class="name">${esc(name)}</div><div class="detail" style="color:var(--red)">${r.error}</div></div></div>`;
       }).join('');
       document.getElementById('result-modal').style.display = 'flex';
     }
-    function closeResultModal() { document.getElementById('result-modal').style.display = 'none'; }
 
-    // ─── REFUND HISTORY TAB ───
+    // ═══ REFUND HISTORY ═══
+
     async function fetchRefundHistory() {
       const tbody = document.getElementById('refunds-body');
-      tbody.innerHTML = '<tr><td colspan="6"><div class="loading"><div class="spinner"></div> Loading refund history...</div></td></tr>';
-
+      tbody.innerHTML = '<tr><td colspan="6"><div class="loading"><div class="spinner"></div> Loading...</div></td></tr>';
       try {
-        const { items: allRefunds } = await fetchAllPages('/api/refunds?', n => {
-          tbody.innerHTML = `<tr><td colspan="6"><div class="loading"><div class="spinner"></div> Loading refund history... ${n.toLocaleString('en-IN')} so far</div></td></tr>`;
+        const { items } = await fetchAllPages('/api/refunds?', n => {
+          tbody.innerHTML = `<tr><td colspan="6"><div class="loading"><div class="spinner"></div> Loading... ${n.toLocaleString('en-IN')}</div></td></tr>`;
         });
-
-        if (allRefunds.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="icon">&#128230;</div><h3>No refunds yet</h3></div></td></tr>';
-          return;
-        }
-
+        allRefundsData = items;
         refundPage = 0;
-        renderRefundHistory(allRefunds);
+        renderRefundHistory();
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">&#9888;</div><h3>Failed to load</h3><p>${err.message}</p></div></td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">\u26A0</div><h3>Failed to load</h3><p>${esc(err.message)}</p></div></td></tr>`;
       }
     }
 
-    let allRefundsData = [];
-    function renderRefundHistory(refunds) {
-      if (refunds) allRefundsData = refunds;
+    function renderRefundHistory() {
       const tbody = document.getElementById('refunds-body');
       const start = refundPage * PAGE_SIZE;
-      const pageItems = allRefundsData.slice(start, start + PAGE_SIZE);
-
-      tbody.innerHTML = pageItems.map(r => {
-        const date = new Date(r.created_at * 1000);
-        const dateStr = date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-        const timeStr = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-        const statusClass = r.status === 'processed' ? 'badge-captured' : r.status === 'pending' ? 'badge-authorized' : 'badge-failed';
-
+      const page = allRefundsData.slice(start, start + PAGE_SIZE);
+      if (!page.length) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="icon">&#128230;</div><h3>No refunds yet</h3></div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = page.map(r => {
+        const d = new Date(r.created_at * 1000);
+        const sc = r.status === 'processed' ? 'badge-captured' : r.status === 'pending' ? 'badge-authorized' : 'badge-failed';
         return `<tr>
-          <td class="date-cell">${dateStr}<br>${timeStr}</td>
-          <td class="payment-id">${r.id}</td>
-          <td class="payment-id">${r.payment_id}</td>
-          <td class="amount">&#8377;${(r.amount / 100).toLocaleString('en-IN')}</td>
-          <td><span class="badge ${statusClass}">${r.status}</span></td>
+          <td class="date-cell">${d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}<br>${d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</td>
+          <td class="mono">${r.id}</td>
+          <td class="mono">${r.payment_id}</td>
+          <td class="amount">\u20B9${(r.amount / 100).toLocaleString('en-IN')}</td>
+          <td><span class="badge ${sc}">${r.status}</span></td>
           <td>${r.speed_processed || r.speed_requested || '--'}</td>
         </tr>`;
       }).join('');
-
       const total = allRefundsData.length;
       const end = Math.min(start + PAGE_SIZE, total);
-      document.getElementById('refund-page-info').textContent = `Showing ${start + 1}-${end} of ${total} refunds`;
+      document.getElementById('refund-page-info').textContent = `Showing ${start + 1}\u2013${end} of ${total}`;
       document.getElementById('refund-btn-prev').disabled = refundPage === 0;
       document.getElementById('refund-btn-next').disabled = end >= total;
     }
     function nextRefundPage() { refundPage++; renderRefundHistory(); }
     function prevRefundPage() { refundPage--; renderRefundHistory(); }
 
-    // ─── UTILS ───
-    function escHtml(s) {
-      const div = document.createElement('div');
-      div.textContent = s;
-      return div.innerHTML;
+    // ═══ TICKETS ═══
+
+    function openTicketModal() {
+      const selected = allPayments.filter(p => selectedIds.has(p.id));
+      if (!selected.length) return;
+      const totalAmt = selected.reduce((s, p) => s + p.amount / 100, 0);
+      document.getElementById('ticket-modal-body').innerHTML = `
+        <p style="margin-bottom:14px;color:var(--text-muted);font-size:13px;">Request refund for ${selected.length} payment(s) (\u20B9${totalAmt.toLocaleString('en-IN', { maximumFractionDigits: 2 })})</p>
+        ${selected.slice(0, 5).map(p => {
+          const name = p.notes?.customer_name || p.notes?.name || p.email || 'Unknown';
+          return `<div class="preview-item"><div><div class="name">${esc(name)}</div><div class="id">${p.id}</div></div><div class="amt">\u20B9${(p.amount / 100).toLocaleString('en-IN')}</div></div>`;
+        }).join('')}
+        ${selected.length > 5 ? `<p style="color:var(--text-muted);font-size:12px;margin-top:4px;">...and ${selected.length - 5} more</p>` : ''}
+        <textarea class="ticket-reason" id="ticket-reason" placeholder="Why do these payments need a refund? Provide details..."></textarea>`;
+      document.getElementById('btn-submit-ticket').disabled = false;
+      document.getElementById('btn-submit-ticket').textContent = 'Submit Ticket';
+      document.getElementById('ticket-modal').style.display = 'flex';
     }
-    function debounce(fn, ms) {
-      let t;
-      return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+
+    async function submitTicket() {
+      const reason = document.getElementById('ticket-reason').value.trim();
+      if (!reason) { toast('Please provide a reason', 'error'); return; }
+      const btn = document.getElementById('btn-submit-ticket');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      try {
+        const res = await fetch('/api/tickets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ paymentIds: [...selectedIds], reason })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          closeModal('ticket-modal');
+          selectedIds.clear();
+          renderPayments();
+          toast('Ticket submitted! Admin has been notified.', 'success');
+          fetchTickets();
+        } else {
+          toast(data.error || 'Failed to submit ticket', 'error');
+          btn.disabled = false;
+          btn.textContent = 'Submit Ticket';
+        }
+      } catch (err) {
+        toast('Failed: ' + err.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Submit Ticket';
+      }
     }
+
+    async function fetchTickets() {
+      try {
+        const res = await fetch('/api/tickets');
+        if (!res.ok) return;
+        const data = await res.json();
+        allTickets = data.tickets || [];
+        const pending = allTickets.filter(t => t.status === 'pending').length;
+        const badge = document.getElementById('ticket-count');
+        if (pending > 0) {
+          badge.textContent = pending;
+          badge.style.display = 'inline-flex';
+        } else {
+          badge.style.display = 'none';
+        }
+        renderTickets();
+      } catch {}
+    }
+
+    function renderTickets() {
+      const container = document.getElementById('tickets-list');
+      if (!allTickets.length) {
+        container.innerHTML = '<div class="empty-state"><div class="icon">&#127915;</div><h3>No tickets yet</h3><p>Select payments and raise a refund ticket</p></div>';
+        return;
+      }
+      const isAdmin = currentUser?.role === 'admin';
+      container.innerHTML = allTickets.map(t => {
+        const statusClass = t.status === 'pending' ? 'badge-pending' : t.status === 'approved' ? 'badge-approved' : 'badge-rejected';
+        const date = new Date(t.createdAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        return `<div class="ticket-card">
+          <div class="ticket-top">
+            <div class="ticket-meta">
+              <span class="ticket-id">#${t.id.slice(0, 8)}</span>
+              <span>${esc(t.createdBy)}</span>
+              <span>${date}</span>
+            </div>
+            <span class="badge ${statusClass}">${t.status}</span>
+          </div>
+          <div class="ticket-reason-text">${esc(t.reason)}</div>
+          <div class="ticket-payments">${t.paymentIds.map(id => `<span class="chip">${id}</span>`).join('')}</div>
+          ${t.adminNote ? `<div style="font-size:12px;color:var(--text-muted);padding:8px 12px;background:var(--surface-2);border-radius:6px;margin-bottom:8px;"><strong>Admin note:</strong> ${esc(t.adminNote)}</div>` : ''}
+          ${isAdmin && t.status === 'pending' ? `
+            <div class="ticket-actions">
+              <input type="text" class="ticket-note" id="note-${t.id}" placeholder="Add a note (optional)">
+              <button class="btn btn-sm btn-green" onclick="updateTicket('${t.id}', 'approved')">Approve</button>
+              <button class="btn btn-sm btn-red" onclick="updateTicket('${t.id}', 'rejected')">Reject</button>
+            </div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    async function updateTicket(id, status) {
+      const noteEl = document.getElementById('note-' + id);
+      const adminNote = noteEl ? noteEl.value.trim() : '';
+      try {
+        const res = await fetch('/api/tickets/' + id, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status, adminNote })
+        });
+        if (res.ok) {
+          toast(`Ticket ${status}`, status === 'approved' ? 'success' : 'info');
+          fetchTickets();
+        }
+      } catch (err) {
+        toast('Failed: ' + err.message, 'error');
+      }
+    }
+
+    // ═══ SETTINGS ═══
+
+    async function openSettings() {
+      try {
+        const res = await fetch('/api/admin/credentials');
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('settings-user').value = data.username || '';
+        }
+      } catch {}
+      document.getElementById('settings-pass').value = '';
+      document.getElementById('settings-pass-confirm').value = '';
+      document.getElementById('settings-success').style.display = 'none';
+      document.getElementById('settings-modal').style.display = 'flex';
+    }
+
+    async function saveSettings() {
+      const user = document.getElementById('settings-user').value.trim();
+      const pass = document.getElementById('settings-pass').value;
+      const confirm = document.getElementById('settings-pass-confirm').value;
+      if (!user) { toast('Username is required', 'error'); return; }
+      if (!pass) { toast('Password is required', 'error'); return; }
+      if (pass !== confirm) { toast('Passwords do not match', 'error'); return; }
+
+      try {
+        const res = await fetch('/api/admin/credentials', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: user, password: pass })
+        });
+        if (res.ok) {
+          document.getElementById('settings-success').style.display = 'block';
+          document.getElementById('header-name').textContent = user;
+          toast('Credentials updated', 'success');
+        } else {
+          const data = await res.json();
+          toast(data.error || 'Failed to update', 'error');
+        }
+      } catch (err) {
+        toast('Failed: ' + err.message, 'error');
+      }
+    }
+
+    // ═══ UTILS ═══
+
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
     function toast(msg, type = 'info') {
-      const container = document.getElementById('toast-container');
+      const c = document.getElementById('toast-container');
       const el = document.createElement('div');
       el.className = 'toast toast-' + type;
       el.textContent = msg;
-      container.appendChild(el);
+      c.appendChild(el);
       setTimeout(() => el.remove(), 4000);
     }
+
+    // ═══ INIT ═══
+    document.addEventListener('DOMContentLoaded', checkAuth);
   </script>
 </body>
 </html>
