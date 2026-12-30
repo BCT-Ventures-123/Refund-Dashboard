@@ -10,6 +10,7 @@ const path = require('path');
 const fs = require('fs');
 
 const app = express();
+app.set('trust proxy', 1);
 
 const ADMIN_FILE = path.join(__dirname, 'admin.json');
 const TICKETS_FILE = path.join(__dirname, 'tickets.json');
@@ -50,7 +51,7 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
   passport.use(new GoogleStrategy({
     clientID: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-    callbackURL: '/auth/google/callback'
+    callbackURL: 'https://refund.jaadudiet.com/auth/google/callback'
   }, (accessToken, refreshToken, profile, done) => {
     done(null, {
       role: 'executive',
