@@ -10,29 +10,52 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #0a0c10;
-      --surface: #12151c;
-      --surface-2: #1a1e28;
-      --surface-3: #222838;
-      --border: #262d3d;
-      --border-light: #323a4e;
-      --text: #e8eaf0;
-      --text-muted: #7a8194;
-      --text-dim: #505768;
-      --accent: #4f8ff7;
-      --accent-hover: #3a7de6;
-      --accent-glow: rgba(79, 143, 247, 0.15);
-      --accent-soft: rgba(79, 143, 247, 0.08);
-      --green: #34d399;
-      --green-bg: rgba(52, 211, 153, 0.1);
-      --amber: #fbbf24;
-      --amber-bg: rgba(251, 191, 36, 0.1);
-      --red: #f87171;
-      --red-bg: rgba(248, 113, 113, 0.1);
-      --purple: #a78bfa;
-      --purple-bg: rgba(167, 139, 250, 0.1);
-      --radius: 10px;
-      --radius-lg: 14px;
+      --void: #09090b;
+      --slate: #141418;
+      --shelf: #1e1e24;
+      --wire: #2a2a33;
+      --wire-light: #36363f;
+      --ash: #c8c8d0;
+      --fog: #64647a;
+      --dim: #44444f;
+      --signal: #3d7cf5;
+      --signal-hover: #2d6ae0;
+      --signal-soft: rgba(61, 124, 245, 0.08);
+      --signal-glow: rgba(61, 124, 245, 0.14);
+      --alert: #e5484d;
+      --alert-bg: rgba(229, 72, 77, 0.09);
+      --clear: #30a46c;
+      --clear-bg: rgba(48, 164, 108, 0.09);
+      --flag: #f5a623;
+      --flag-bg: rgba(245, 166, 35, 0.09);
+      --purple: #9d8abf;
+      --purple-bg: rgba(157, 138, 191, 0.09);
+      --r: 6px;
+    }
+
+    /* aliases for existing code */
+    :root {
+      --bg: var(--void);
+      --surface: var(--slate);
+      --surface-2: var(--shelf);
+      --surface-3: var(--wire);
+      --border: var(--wire);
+      --border-light: var(--wire-light);
+      --text: var(--ash);
+      --text-muted: var(--fog);
+      --text-dim: var(--dim);
+      --accent: var(--signal);
+      --accent-hover: var(--signal-hover);
+      --accent-glow: var(--signal-glow);
+      --accent-soft: var(--signal-soft);
+      --green: var(--clear);
+      --green-bg: var(--clear-bg);
+      --amber: var(--flag);
+      --amber-bg: var(--flag-bg);
+      --red: var(--alert);
+      --red-bg: var(--alert-bg);
+      --radius: var(--r);
+      --radius-lg: var(--r);
     }
 
     body {
@@ -49,61 +72,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg);
-      position: relative;
-      overflow: hidden;
-    }
-    .login-page::before {
-      content: '';
-      position: absolute;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(79,143,247,0.08) 0%, transparent 70%);
-      top: -200px; right: -100px;
-    }
-    .login-page::after {
-      content: '';
-      position: absolute;
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%);
-      bottom: -150px; left: -100px;
+      background: var(--void);
     }
 
     .login-card {
-      width: 420px;
+      width: 400px;
       max-width: 92vw;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 48px 40px;
-      position: relative;
-      z-index: 1;
+      background: var(--slate);
+      border: 1px solid var(--wire);
+      border-left: 3px solid var(--signal);
+      border-radius: var(--r);
+      padding: 40px 36px;
     }
 
     .login-brand {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-    .login-brand .logo-mark {
-      width: 52px; height: 52px;
-      background: linear-gradient(135deg, var(--accent), #7c5bf5);
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 16px;
+      margin-bottom: 32px;
     }
     .login-brand h1 {
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.3px;
     }
     .login-brand p {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-top: 6px;
+      color: var(--fog);
+      font-size: 13px;
+      margin-top: 4px;
     }
 
     .login-divider {
@@ -124,61 +117,62 @@
 
     .google-btn {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       background: #fff;
       border: none;
-      border-radius: var(--radius);
-      font-size: 14px;
+      border-radius: var(--r);
+      font-size: 13px;
       font-weight: 600;
       color: #1f2937;
+      font-family: inherit;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      transition: box-shadow 0.2s;
+      transition: background 0.15s;
     }
-    .google-btn:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
-    .google-btn svg { width: 18px; height: 18px; }
+    .google-btn:hover { background: #f0f0f0; }
+    .google-btn svg { width: 16px; height: 16px; }
 
-    .login-form { display: flex; flex-direction: column; gap: 16px; }
+    .login-form { display: flex; flex-direction: column; gap: 14px; }
     .login-field label {
       display: block;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 550;
+      color: var(--fog);
+      margin-bottom: 5px;
     }
     .login-field input {
       width: 100%;
-      padding: 11px 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 14px;
+      padding: 10px 12px;
+      background: var(--shelf);
+      border: 1px solid var(--wire);
+      border-radius: var(--r);
+      color: var(--ash);
+      font-size: 13px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.15s;
     }
-    .login-field input:focus { border-color: var(--accent); }
+    .login-field input:focus { border-color: var(--signal); }
 
     .login-submit {
       width: 100%;
-      padding: 12px;
-      background: var(--accent);
+      padding: 10px;
+      background: var(--signal);
       border: none;
-      border-radius: var(--radius);
+      border-radius: var(--r);
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.2s;
-      margin-top: 4px;
+      transition: background 0.15s;
+      margin-top: 2px;
     }
-    .login-submit:hover { background: var(--accent-hover); }
-    .login-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .login-submit:hover { background: var(--signal-hover); }
+    .login-submit:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .login-error {
       padding: 10px 14px;
@@ -208,10 +202,10 @@
     .app { display: none; }
 
     .header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 32px;
-      height: 60px;
+      background: var(--slate);
+      border-bottom: 1px solid var(--wire);
+      padding: 0 28px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -222,21 +216,21 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .header-left .logo-mark {
-      width: 32px; height: 32px;
-      background: linear-gradient(135deg, var(--accent), #7c5bf5);
-      border-radius: 8px;
+      width: 28px; height: 28px;
+      background: var(--signal);
+      border-radius: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
       color: #fff;
     }
     .header-left h1 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.3px;
     }
@@ -278,11 +272,9 @@
     .header-user-role {
       font-size: 11px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
-    .role-admin { color: var(--amber); }
-    .role-executive { color: var(--accent); }
+    .role-admin { color: var(--flag); }
+    .role-executive { color: var(--signal); }
 
     .header-btn {
       width: 36px; height: 36px;
@@ -346,20 +338,24 @@
       margin-bottom: 24px;
     }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      background: var(--slate);
+      border: 1px solid var(--wire);
+      border-left: 3px solid var(--signal);
+      border-radius: var(--r);
+      padding: 18px 20px;
     }
+    .stat-card:nth-child(2) { border-left-color: var(--clear); }
+    .stat-card:nth-child(3) { border-left-color: var(--purple); }
+    .stat-card:nth-child(4) { border-left-color: var(--flag); }
     .stat-label {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+      font-weight: 550;
+      color: var(--fog);
+      margin-bottom: 8px;
     }
     .stat-value {
-      font-size: 26px;
-      font-weight: 800;
+      font-size: 24px;
+      font-weight: 700;
       letter-spacing: -0.5px;
       font-variant-numeric: tabular-nums;
     }
@@ -449,15 +445,15 @@
 
     /* ═══ SELECTION BAR ═══ */
     .selection-bar {
-      background: linear-gradient(135deg, var(--accent), #6366f1);
+      background: var(--signal);
       color: #fff;
-      padding: 12px 20px;
-      border-radius: var(--radius);
-      margin-bottom: 16px;
+      padding: 10px 16px;
+      border-radius: var(--r);
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      animation: slideDown 0.2s ease;
+      animation: slideDown 0.15s ease;
     }
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-8px); }
@@ -503,16 +499,14 @@
     }
     table { width: 100%; border-collapse: collapse; }
     thead th {
-      padding: 12px 16px;
+      padding: 10px 16px;
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      color: var(--text-muted);
+      font-weight: 550;
+      color: var(--fog);
       text-align: left;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
+      background: var(--shelf);
+      border-bottom: 1px solid var(--wire);
       white-space: nowrap;
-      text-transform: uppercase;
     }
     tbody td {
       padding: 13px 16px;
@@ -578,14 +572,14 @@
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 540px;
+      background: var(--slate);
+      border: 1px solid var(--wire);
+      border-radius: var(--r);
+      width: 520px;
       max-width: 94vw;
       max-height: 88vh;
       overflow-y: auto;
-      animation: modalIn 0.2s ease;
+      animation: modalIn 0.15s ease;
     }
     @keyframes modalIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .modal-header {
@@ -686,14 +680,15 @@
 
     /* ═══ TICKETS TAB ═══ */
     .ticket-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      margin-bottom: 12px;
-      transition: border-color 0.15s;
+      background: var(--slate);
+      border: 1px solid var(--wire);
+      border-left: 3px solid var(--flag);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      margin-bottom: 10px;
     }
-    .ticket-card:hover { border-color: var(--border-light); }
+    .ticket-card.status-approved { border-left-color: var(--clear); }
+    .ticket-card.status-rejected { border-left-color: var(--alert); }
     .ticket-top {
       display: flex;
       align-items: center;
@@ -840,17 +835,70 @@
 
     /* ═══ RESPONSIVE ═══ */
     @media (max-width: 768px) {
-      .header { padding: 0 16px; }
-      .main { padding: 16px; }
-      .tabs { padding: 0 16px; overflow-x: auto; }
-      .stats-row { grid-template-columns: repeat(2, 1fr); }
-      .toolbar { flex-direction: column; align-items: stretch; }
+      .header { padding: 0 14px; height: 48px; }
+      .header-left h1 { font-size: 13px; }
+      .header-left .logo-mark { width: 24px; height: 24px; font-size: 11px; }
+      .header-user-info { display: none; }
+      .header-btn { width: 32px; height: 32px; font-size: 14px; }
+      .header-right { gap: 10px; }
+
+      .main { padding: 14px; }
+      .tabs { padding: 0 14px; overflow-x: auto; gap: 0; }
+      .tab { padding: 12px 14px; font-size: 12px; }
+
+      .stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+      .stat-card { padding: 14px 16px; }
+      .stat-value { font-size: 20px; }
+      .stat-label { font-size: 11px; margin-bottom: 6px; }
+
+      .toolbar { flex-direction: column; align-items: stretch; gap: 8px; }
       .search-box { min-width: auto; }
-      .table-wrap { overflow-x: auto; }
-      table { min-width: 900px; }
-      .login-card { padding: 32px 24px; }
-      .selection-bar { flex-direction: column; gap: 10px; }
-      .selection-bar .right { flex-wrap: wrap; }
+      .search-box input { font-size: 14px; padding: 10px 14px 10px 36px; }
+      select, .filter-input { font-size: 14px; }
+      .toolbar-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+      .selection-bar { flex-direction: column; gap: 10px; padding: 12px 14px; }
+      .selection-bar .left { font-size: 12px; }
+      .selection-bar .right { flex-wrap: wrap; width: 100%; }
+      .selection-bar .btn { flex: 1; justify-content: center; min-width: 0; }
+
+      .table-wrap { overflow-x: auto; border-radius: var(--r); }
+      table { min-width: 700px; }
+      thead th { padding: 8px 10px; font-size: 10px; }
+      tbody td { padding: 10px; font-size: 12px; }
+
+      .pagination { flex-direction: column; gap: 8px; align-items: flex-start; }
+
+      .modal { max-width: 100vw; max-height: 100vh; border-radius: 0; }
+      .modal-header { padding: 16px 18px; }
+      .modal-body { padding: 16px 18px; }
+      .modal-footer { padding: 14px 18px; }
+
+      .ticket-card { padding: 14px 16px; }
+      .ticket-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .ticket-meta { flex-wrap: wrap; gap: 6px; }
+      .ticket-payments { gap: 4px; }
+      .ticket-payments .chip { font-size: 10px; padding: 3px 8px; }
+      .ticket-actions { flex-direction: column; gap: 6px; }
+      .ticket-actions .btn { width: 100%; justify-content: center; }
+
+      .login-card { padding: 28px 20px; border-radius: var(--r); }
+      .login-brand h1 { font-size: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stat-card { padding: 12px 14px; }
+      .stat-value { font-size: 18px; }
+      table { min-width: 600px; }
+      .header-left h1 { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -860,9 +908,8 @@
   <div class="login-page" id="login-page">
     <div class="login-card">
       <div class="login-brand">
-        <div class="logo-mark">R</div>
         <h1>Refund Dashboard</h1>
-        <p>Sign in to manage refunds</p>
+        <p>Sign in to continue</p>
       </div>
 
       <div id="login-error" class="login-error"></div>
@@ -1695,7 +1742,7 @@
       container.innerHTML = allTickets.map(t => {
         const statusClass = t.status === 'pending' ? 'badge-pending' : t.status === 'approved' ? 'badge-approved' : 'badge-rejected';
         const date = new Date(t.createdAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        return `<div class="ticket-card">
+        return `<div class="ticket-card status-${t.status}">
           <div class="ticket-top">
             <div class="ticket-meta">
               <span class="ticket-id">#${t.id.slice(0, 8)}</span>
